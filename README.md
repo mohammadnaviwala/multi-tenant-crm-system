@@ -1,58 +1,269 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CRM SAAS - Multi-Tenant Customer Relationship Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A powerful, scalable, and secure multi-tenant CRM SAAS application built with Laravel 13. Perfect for businesses to manage leads, deals, contacts, and sales pipelines efficiently.
 
-## About Laravel
+## 🚀 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Core Features
+- **Multi-Tenant Architecture** - Complete data isolation for each organization
+- **Role-Based Access Control** - Admin, Manager, and Sales Representative roles
+- **Lead Management** - Track, assign, and convert leads
+- **Deal Management** - Manage sales pipeline with customizable stages
+- **Contact Management** - Store and manage customer contacts
+- **Activity Tracking** - Log calls, emails, meetings, and tasks
+- **Follow-up System** - Schedule and track follow-ups
+- **Real-time Dashboard** - Role-specific dashboards with analytics
+- **API Ready** - RESTful API for mobile apps and third-party integrations
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### User Roles & Permissions
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | Access Level | Key Features |
+|------|-------------|--------------|
+| **Admin** | Full System Control | User management, tenant management, role management, system reports |
+| **Manager** | Team Management | Lead assignment, team performance, team management, reports |
+| **Sales Rep** | Personal Sales | Lead/deal management, activities, follow-ups, personal dashboard |
 
-## Learning Laravel
+## 📋 Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP >= 8.4
+- Composer
+- MySQL >= 8.0
+- Node.js & NPM (optional, for frontend assets)
+- Redis (recommended for caching)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠 Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Step 1: Clone the Repository
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/your-repo/crm-saas.git
+cd crm-saas
 
-php artisan boost:install
-```
+Step 2: Install Dependencies
+bash
+composer install
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Step 3: Environment Configuration
+bash
+cp .env.example .env
 
-## Contributing
+Update your .env file with database credentials:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=crm_saas
+DB_USERNAME=root
+DB_PASSWORD=yourpassword
 
-## Code of Conduct
+CACHE_DRIVER=file
+SESSION_DRIVER=file
+QUEUE_CONNECTION=database
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Step 4: Generate Application Key
+bash
+php artisan key:generate
 
-## Security Vulnerabilities
+Step 5: Run Migrations & Seeders
+bash
+php artisan migrate:fresh --seed
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Step 6: Install Sanctum (for API Authentication)
+bash
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+php artisan migrate
 
-## License
+Step 7: Create Storage Link
+bash
+php artisan storage:link
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Step 8: Start the Application
+bash
+php artisan serve
+
+
+🔐 Default Login Credentials
+After running seeders, you can login with:
+
+Role	Email	Password
+Admin	admin@crm.com	password
+Manager	manager@demo.com	password
+Sales Rep	sales1@demo.com	password
+
+
+crm-saas/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/          # Admin controllers
+│   │   │   ├── Manager/        # Manager controllers
+│   │   │   ├── Sales/          # Sales controllers
+│   │   │   ├── Api/            # API controllers
+│   │   │   └── Auth/           # Authentication controllers
+│   │   └── Middleware/         # Custom middleware
+│   ├── Models/                 # Eloquent models
+│   ├── Policies/               # Authorization policies
+│   ├── Services/               # Business logic services
+│   └── Enums/                  # PHP Enums
+├── database/
+│   ├── migrations/             # Database migrations
+│   └── seeders/                # Database seeders
+├── resources/
+│   └── views/                  # Blade templates
+│       ├── admin/              # Admin views
+│       ├── manager/            # Manager views
+│       ├── sales/              # Sales views
+│       └── layouts/            # Layout templates
+└── routes/
+    ├── web.php                 # Web routes
+    └── api.php                 # API routes
+
+
+
+🚦 Usage Guide
+Admin Panel (/admin)
+Dashboard: View system-wide statistics and metrics
+
+User Management:
+
+Create, edit, delete users
+
+Assign roles and tenants
+
+Toggle user status
+
+Role Management:
+
+Create custom roles
+
+Assign permissions
+
+Manage role assignments
+
+Tenant Management:
+
+Create and manage organizations
+
+Monitor subscription status
+
+View tenant analytics
+
+
+
+Manager Panel (/manager)
+Lead Assignment:
+
+View unassigned leads
+
+Assign leads to sales reps
+
+Auto-assign leads using round-robin
+
+Bulk assign multiple leads
+
+Team Management:
+
+Create sales teams
+
+Assign team members
+
+Monitor team performance
+
+Reports:
+
+Team performance metrics
+
+Lead conversion rates
+
+Activity tracking
+
+
+Sales Panel (/sales)
+Leads:
+
+Create and manage leads
+
+Update lead status
+
+Convert leads to deals
+
+Track lead sources
+
+Deals:
+
+Create and manage deals
+
+Update deal stages
+
+Track deal values
+
+Close won/lost deals
+
+Activities:
+
+Log calls, emails, meetings
+
+Schedule tasks
+
+Track activity status
+
+Set reminders
+
+Follow-ups:
+
+Schedule follow-ups
+
+Set priority levels
+
+Mark as completed
+
+
+🔌 API Documentation
+Base URL
+text
+http://localhost:8000/api
+Authentication Endpoints
+Method	Endpoint	Description
+POST	/register	Register new user/tenant
+POST	/login	Login user
+POST	/logout	Logout user
+GET	/user	Get authenticated user
+Lead Endpoints
+Method	Endpoint	Description
+GET	/leads	Get all leads
+POST	/leads	Create lead
+GET	/leads/{id}	Get lead details
+PUT	/leads/{id}	Update lead
+DELETE	/leads/{id}	Delete lead
+POST	/leads/{id}/convert-to-deal	Convert lead to deal
+Deal Endpoints
+Method	Endpoint	Description
+GET	/deals	Get all deals
+POST	/deals	Create deal
+GET	/deals/{id}	Get deal details
+PUT	/deals/{id}	Update deal
+DELETE	/deals/{id}	Delete deal
+POST	/deals/{id}/update-stage	Update deal stage
+Activity Endpoints
+Method	Endpoint	Description
+GET	/activities	Get all activities
+POST	/activities	Create activity
+GET	/activities/{id}	Get activity details
+PUT	/activities/{id}	Update activity
+DELETE	/activities/{id}	Delete activity
+POST	/activities/{id}/complete	Mark activity complete
+
+
+👥 Authors
+Mohammad Naviwala - Initial work - [Coder Kube]
+
+
+🙏 Acknowledgments
+Laravel Community
+
+Bootstrap Team
+
+Chart.js
+
+All contributors
